@@ -1,17 +1,34 @@
-import { useState } from 'react'
-//import reactLogo from './assets/react.svg'
-//import viteLogo from './assets/vite.svg'
-//import heroImg from './assets/hero.png'
-//import './App.css'
+import { BrowserRouter,Routes,Route } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Navbar from "./exam/Navbar";
+import Home from "./exam/Home";
+import Registration from "./exam/Registration";
+import Users from "./exam/Users";
+import ApiDemo from "./exam/ApiDemo";
+import NotFound from "./exam/NotFound";
 
-  return (
-    <div>
-      <h2>Lab InSem-2</h2>
-    </div>
-  )
+function App(){
+
+return(
+
+<BrowserRouter>
+
+<Navbar/>
+
+<Routes>
+
+<Route path="/" element={<Home />} />
+<Route path="/registration" element={<Registration />} />
+<Route path="/users" element={<Users />} />
+<Route path="/api" element={<ApiDemo />} />
+<Route path="/notfound" element={<NotFound />} />
+<Route path="*" element={<NotFound />} />
+</Routes>
+
+</BrowserRouter>
+
+)
+
 }
 
 export default App
